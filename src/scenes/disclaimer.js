@@ -1,4 +1,5 @@
 import k from "../kaplayCtx";
+import { isAuthenticated } from "../utils/auth";
 
 export default function disclaimer() {
   k.add([
@@ -20,5 +21,12 @@ export default function disclaimer() {
     k.pos(k.center()),
   ]);
 
-  k.onButtonPress("jump", () => k.go("main-menu"));
+  k.onButtonPress("jump", () => {
+    // Check if user is authenticated
+    if (isAuthenticated()) {
+      k.go("main-menu");
+    } else {
+      k.go("auth");
+    }
+  });
 }

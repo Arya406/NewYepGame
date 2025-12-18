@@ -1,9 +1,24 @@
 import k from "../kaplayCtx";
 import { makeSonic } from "../entities/sonic";
+import { isAuthenticated, signOut } from "../utils/auth";
 
-export default function mainMenu() {
+export default async function mainMenu() {
+  // Middleware: Check authentication before allowing game start
+  if (!isAuthenticated()) {
+    k.go("auth");
+    return;
+  }
+
   if (!k.getData("best-score")) k.setData("best-score", 0);
-  k.onButtonPress("jump", () => k.go("game"));
+  
+  k.onButtonPress("jump", () => {
+    // Check authentication before starting game
+    if (!isAuthenticated()) {
+      k.go("auth");
+      return;
+    }
+    k.go("game");
+  });
 
   const bgPieceWidth = 1920;
   const bgPieces = [
@@ -32,6 +47,27 @@ export default function mainMenu() {
     k.anchor("center"),
     k.pos(k.center().x, k.center().y - 200),
   ]);
+
+  // Sign out button
+  const signOutButton = k.add([
+    k.rect(200, 50, { radius: 4 }),
+    k.color(150, 0, 0),
+    k.area(),
+    k.anchor("center"),
+    k.pos(k.width() - 150, 50),
+    k.outline(2, k.Color.fromArray([255, 255, 255])),
+  ]);
+
+  signOutButton.add([
+    k.text("SIGN OUT", { font: "mania", size: 20 }),
+    k.anchor("center"),
+    k.color(255, 255, 255),
+  ]);
+
+  signOutButton.onClick(() => {
+    signOut();
+    k.go("auth");
+  });
 
   makeSonic(k.vec2(200, 745));
   const gameSpeed = 4000;

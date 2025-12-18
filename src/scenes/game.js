@@ -2,8 +2,14 @@ import k from "../kaplayCtx";
 import { makeSonic } from "../entities/sonic";
 import { makeMotobug } from "../entities/motobug";
 import { makeRing } from "../entities/ring";
+import { isAuthenticated, signOut } from "../utils/auth";
 
-export default function game() {
+export default async function game() {
+  // Middleware: Check authentication before starting game
+  if (!isAuthenticated()) {
+    k.go("auth");
+    return;
+  }
   const citySfx = k.play("city", { volume: 0.2, loop: true });
   k.setGravity(3100);
   const bgPieceWidth = 1920;
@@ -44,6 +50,27 @@ export default function game() {
     k.text("SCORE : 0", { font: "mania", size: 72 }),
     k.pos(20, 20),
   ]);
+
+  // Logout button
+  const logoutButton = k.add([
+    k.rect(200, 50, { radius: 4 }),
+    k.color(150, 0, 0),
+    k.area(),
+    k.anchor("center"),
+    k.pos(k.width() - 150, 50),
+    k.outline(2, k.Color.fromArray([255, 255, 255])),
+  ]);
+
+  logoutButton.add([
+    k.text("LOGOUT", { font: "mania", size: 20 }),
+    k.anchor("center"),
+    k.color(255, 255, 255),
+  ]);
+
+  logoutButton.onClick(() => {
+    signOut();
+    k.go("auth");
+  });
   let score = 0;
   let scoreMultiplier = 0;
   sonic.onCollide("ring", (ring) => {

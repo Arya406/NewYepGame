@@ -3,6 +3,7 @@ import disclaimer from "./scenes/disclaimer";
 import game from "./scenes/game";
 import gameover from "./scenes/gameover";
 import mainMenu from "./scenes/mainMenu";
+import auth from "./scenes/auth";
 
 k.loadSprite("chemical-bg", "graphics/chemical-bg.png");
 k.loadSprite("platforms", "graphics/platforms.png");
@@ -37,6 +38,7 @@ k.loadSound("ring", "sounds/Ring.wav");
 k.loadSound("city", "sounds/city.mp3");
 
 k.scene("disclaimer", disclaimer);
+k.scene("auth", auth);
 k.scene("main-menu", mainMenu);
 k.scene("game", game);
 k.scene("gameover", gameover);
