@@ -227,7 +227,8 @@ export default async function gameover(citySfx) {
         size: 40,
       }),
       k.anchor("center"),
-      k.pos(k.center().x, 1020),
+      // Place prompt a bit lower so it's more visually centered between scores and leaderboard
+      k.pos(k.center().x, 330),
     ]);
     k.onButtonPress("jump", () => k.go("game"));
   });
