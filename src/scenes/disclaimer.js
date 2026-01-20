@@ -5,7 +5,7 @@ export default function disclaimer() {
   k.add([
     k.text(
       `
-        YEP YEP Game.
+        KRI Game.
         
       `,
       { font: "mania", size: 32 }

@@ -37,7 +37,7 @@ export default async function mainMenu() {
   ];
 
   k.add([
-    k.text("YEP YEP RING RUN", { font: "mania", size: 96 }),
+    k.text("KRI RING RUN", { font: "mania", size: 96 }),
     k.anchor("center"),
     k.pos(k.center().x, 200),
   ]);
